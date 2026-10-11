@@ -12,7 +12,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body>
@@ -141,15 +141,15 @@
                 </div>
                 <div class="menu-pages-grid">
                     <img src="images/menu/menu-1.png" class="menu-page-thumb"
-                        onclick="openModal('images/menu/menu-1.png')" alt="Menu Page 1">
+                        onclick="openModal(0)" alt="Menu Page 1">
                     <img src="images/menu/menu-2.png" class="menu-page-thumb"
-                        onclick="openModal('images/menu/menu-2.png')" alt="Menu Page 2">
+                        onclick="openModal(1)" alt="Menu Page 2">
                     <img src="images/menu/menu-3.png" class="menu-page-thumb"
-                        onclick="openModal('images/menu/menu-3.png')" alt="Menu Page 3">
+                        onclick="openModal(2)" alt="Menu Page 3">
                     <img src="images/menu/menu-4.png" class="menu-page-thumb"
-                        onclick="openModal('images/menu/menu-4.png')" alt="Menu Page 4">
+                        onclick="openModal(3)" alt="Menu Page 4">
                     <img src="images/menu/menu-5.png" class="menu-page-thumb"
-                        onclick="openModal('images/menu/menu-5.png')" alt="Menu Page 5">
+                        onclick="openModal(4)" alt="Menu Page 5">
                 </div>
             </div>
         </section>
@@ -285,20 +285,97 @@
     </footer>
 
     <!-- Image Modal -->
-    <div id="imageModal" class="modal" onclick="closeModal()">
-        <span class="close-modal">&times;</span>
-        <img class="modal-content" id="modalImage">
+    <div id="imageModal" class="modal" onclick="closeModal(event)" role="dialog" aria-modal="true" aria-label="Menu Card Preview">
+        <button type="button" class="close-modal" onclick="closeModal()" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <button type="button" class="modal-nav modal-prev" onclick="changeModalImage(-1, event)" aria-label="Previous menu card">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
+        <div class="modal-image-container" onclick="event.stopPropagation()">
+            <img class="modal-content" id="modalImage" alt="Menu card preview">
+            <div class="modal-counter" id="modalCounter" aria-live="polite">1 / 5</div>
+        </div>
+
+        <button type="button" class="modal-nav modal-next" onclick="changeModalImage(1, event)" aria-label="Next menu card">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
     </div>
 
     <script src="script.js"></script>
     <script>
-        function openModal(src) {
-            document.getElementById('imageModal').style.display = "block";
-            document.getElementById('modalImage').src = src;
+        const menuImages = [
+            'images/menu/menu-1.png',
+            'images/menu/menu-2.png',
+            'images/menu/menu-3.png',
+            'images/menu/menu-4.png',
+            'images/menu/menu-5.png'
+        ];
+        let currentMenuIndex = 0;
+
+        function openModal(target) {
+            if (typeof target === 'number') {
+                currentMenuIndex = target;
+            } else if (typeof target === 'string') {
+                const idx = menuImages.indexOf(target);
+                currentMenuIndex = idx !== -1 ? idx : 0;
+            }
+            updateModalImage();
+            const modal = document.getElementById('imageModal');
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden";
         }
-        function closeModal() {
-            document.getElementById('imageModal').style.display = "none";
+
+        function updateModalImage() {
+            const modalImg = document.getElementById('modalImage');
+            const modalCounter = document.getElementById('modalCounter');
+            if (modalImg) {
+                modalImg.src = menuImages[currentMenuIndex];
+                modalImg.alt = `Menu Page ${currentMenuIndex + 1}`;
+            }
+            if (modalCounter) {
+                modalCounter.textContent = `${currentMenuIndex + 1} / ${menuImages.length}`;
+            }
         }
+
+        function changeModalImage(direction, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            currentMenuIndex = (currentMenuIndex + direction + menuImages.length) % menuImages.length;
+            updateModalImage();
+        }
+
+        function closeModal(event) {
+            if (event && event.target && event.target.closest('.modal-image-container, .modal-nav')) {
+                return;
+            }
+            const modal = document.getElementById('imageModal');
+            modal.style.display = "none";
+            document.body.style.overflow = "";
+        }
+
+        document.addEventListener('keydown', function (e) {
+            const modal = document.getElementById('imageModal');
+            if (modal && modal.style.display === "flex") {
+                if (e.key === "ArrowLeft") {
+                    changeModalImage(-1);
+                } else if (e.key === "ArrowRight") {
+                    changeModalImage(1);
+                } else if (e.key === "Escape") {
+                    closeModal();
+                }
+            }
+        });
     </script>
 </body>
 

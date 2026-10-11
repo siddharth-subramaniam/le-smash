@@ -7,6 +7,9 @@
     --clr-text-light: #F2E9D8;
     --clr-text-dark: #111111;
     --clr-gray: #333333;
+    --clr-nav-bg: rgba(17, 17, 17, 0.65);
+    --clr-nav-bg-scrolled: rgba(17, 17, 17, 0.78);
+    --clr-nav-border: rgba(255, 255, 255, 0.1);
 
     /* Typography */
     --font-heading: 'Anton', sans-serif;
@@ -198,14 +201,18 @@ h3,
     width: 100%;
     z-index: 100;
     padding: var(--sp-3) 0;
+    background-color: var(--clr-nav-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: background-color var(--transition-fast), padding var(--transition-fast);
 }
 
 .header.scrolled {
-    background-color: rgba(17, 17, 17, 0.95);
-    backdrop-filter: blur(10px);
+    background-color: var(--clr-nav-bg-scrolled);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: var(--sp-2) 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--clr-nav-border);
 }
 
 .header-container {
@@ -857,44 +864,156 @@ h3,
     display: none; 
     position: fixed; 
     z-index: 1000; 
-    padding-top: 50px; 
-    left: 0;
-    top: 0;
+    inset: 0;
     width: 100%; 
     height: 100%; 
-    overflow: auto; 
-    background-color: rgba(0,0,0,0.9); 
-    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.92); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-2);
+    box-sizing: border-box;
+}
+
+.modal-image-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 90vw;
+    max-height: 90vh;
 }
 
 .modal-content {
     margin: auto;
     display: block;
-    max-width: 90%;
-    max-height: 90vh;
+    max-width: min(85vw, 850px);
+    max-height: 80vh;
+    width: auto;
+    height: auto;
     object-fit: contain;
-    animation: zoom 0.3s;
+    border-radius: var(--sp-1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(236, 164, 59, 0.15);
+    animation: modalZoom 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes zoom {
-    from {transform:scale(0.95); opacity:0;} 
-    to {transform:scale(1); opacity:1;}
+@keyframes modalZoom {
+    from {
+        transform: scale(0.96);
+        opacity: 0;
+    } 
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    background: rgba(20, 20, 20, 0.8);
+    color: var(--clr-text-light);
+    border: 1px solid rgba(236, 164, 59, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    z-index: 1010;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    padding: 0;
+}
+
+.modal-nav:hover,
+.modal-nav:focus-visible {
+    background: var(--clr-secondary);
+    color: var(--clr-primary);
+    border-color: var(--clr-secondary);
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 0 20px rgba(236, 164, 59, 0.6);
+    outline: none;
+}
+
+.modal-prev {
+    left: var(--sp-4);
+}
+
+.modal-next {
+    right: var(--sp-4);
 }
 
 .close-modal {
     position: absolute;
-    top: 15px;
-    right: 35px;
-    color: #f1f1f1;
-    font-size: 40px;
-    font-weight: bold;
+    top: var(--sp-3);
+    right: var(--sp-4);
+    width: 44px;
+    height: 44px;
+    background: rgba(20, 20, 20, 0.8);
+    color: var(--clr-text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all var(--transition-fast);
+    z-index: 1010;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 0;
 }
 
 .close-modal:hover,
-.close-modal:focus {
+.close-modal:focus-visible {
     color: var(--clr-secondary);
-    text-decoration: none;
-    cursor: pointer;
+    border-color: var(--clr-secondary);
+    background: rgba(0, 0, 0, 0.95);
+    transform: scale(1.08);
+    outline: none;
+}
+
+.modal-counter {
+    margin-top: var(--sp-2);
+    background: rgba(20, 20, 20, 0.75);
+    border: 1px solid rgba(236, 164, 59, 0.3);
+    color: var(--clr-text-light);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 4px var(--sp-2);
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+@media (max-width: 600px) {
+    .modal-nav {
+        width: 44px;
+        height: 44px;
+    }
+    .modal-prev {
+        left: var(--sp-1);
+    }
+    .modal-next {
+        right: var(--sp-1);
+    }
+    .close-modal {
+        top: var(--sp-2);
+        right: var(--sp-2);
+        width: 40px;
+        height: 40px;
+    }
+    .modal-content {
+        max-width: 88vw;
+        max-height: 75vh;
+    }
 }

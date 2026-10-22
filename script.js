@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
 
     // Apply initial state and observe
-    const animateElements = document.querySelectorAll('.feature-card, .menu-item, .review-card, .section-header');
+    const animateElements = document.querySelectorAll('.feature-card, .menu-item, .review-card, .section-header, .halal-badge-wrapper');
 
     // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
